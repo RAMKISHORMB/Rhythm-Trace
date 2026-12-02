@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07111f"/><stop offset="1" stop-color="#101b2b"/></linearGradient>
+ <linearGradient id="cyan" x2="1" y2="0"><stop stop-color="#00d9ef"/><stop offset="1" stop-color="#36a8ff"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <style>
+ .h{font:700 28px Arial;fill:#f4fbff}.s{font:600 18px Arial;fill:#d9f6ff}.t{font:16px Arial;fill:#b9c9d8}.muted{font:14px Arial;fill:#8298aa}
+ .panel{fill:#111f30;stroke:#1e5067;stroke-width:2}.sub{fill:#0b1725;stroke:#28627a;stroke-width:1.5}
+ .line{stroke:#21d7ed;stroke-width:3;fill:none;filter:url(#glow)}.arrow{stroke:#39bce0;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+ </style>
+ <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0L9 3L0 6" fill="#39bce0"/></marker>
+</defs>
+<rect width="1400" height="900" fill="url(#bg)"/>
+<text x="70" y="68" class="h" font-size="36">TRACE · SYSTEM ARCHITECTURE</text>
+<text x="70" y="103" class="t">Two distinct input paths feed experimental analysis and review services</text>
+
+<rect x="60" y="150" width="590" height="220" rx="18" class="panel"/>
+<text x="90" y="190" class="s">PATH A · RECORDED ECG REPLAY</text>
+<rect x="90" y="220" width="230" height="105" rx="12" class="sub"/>
+<text x="110" y="255" class="s">MIT-BIH Record 100</text><text x="110" y="284" class="t">250 Hz · prerecorded ECG</text><text x="110" y="307" class="muted">Reference annotations</text>
+<path d="M320 272H380" class="arrow"/>
+<rect x="390" y="220" width="220" height="105" rx="12" class="sub"/>
+<text x="410" y="255" class="s">FastAPI WebSocket</text><text x="410" y="284" class="t">/ws/ecg · frame replay</text><text x="410" y="307" class="muted">IMU = unavailable</text>
+
+<rect x="750" y="150" width="590" height="220" rx="18" class="panel"/>
+<text x="780" y="190" class="s">PATH B · EXPERIMENTAL SCENARIO ANALYSIS</text>
+<rect x="780" y="220" width="230" height="105" rx="12" class="sub"/>
+<text x="800" y="255" class="s">4-second window</text><text x="800" y="284" class="t">ECG + simulated IMU</text><text x="800" y="307" class="muted">250 Hz model input</text>
+<path d="M1010 272H1070" class="arrow"/>
+<rect x="1080" y="220" width="220" height="105" rx="12" class="sub"/>
+<text x="1100" y="255" class="s">Feature extraction</text><text x="1100" y="284" class="t">ECG + motion features</text><text x="1100" y="307" class="muted">Experimental inputs</text>
+
+<path d="M500 370V420H700V455" class="arrow"/><path d="M1050 370V420H700V455" class="arrow"/>
+<rect x="390" y="465" width="620" height="105" rx="18" class="panel"/>
+<text x="700" y="505" text-anchor="middle" class="s">ANALYSIS &amp; TRUST SERVICES</text>
+<text x="700" y="540" text-anchor="middle" class="t">LightGBM artefact classifier · signal-quality checks · heuristic trust policy</text>
+
+<path d="M700 570V620" class="arrow"/>
+<rect x="100" y="635" width="350" height="150" rx="18" class="panel"/>
+<text x="275" y="675" text-anchor="middle" class="s">EVENT TRUST ROUTER</text>
+<text x="275" y="710" text-anchor="middle" class="t">Review candidate routing</text><text x="275" y="740" text-anchor="middle" class="muted">Evidence + conservative fallback</text>
+<rect x="525" y="635" width="350" height="150" rx="18" class="panel"/>
+<text x="700" y="675" text-anchor="middle" class="s">REVIEW &amp; AUDIT</text>
+<text x="700" y="710" text-anchor="middle" class="t">SQLite review history</text><text x="700" y="740" text-anchor="middle" class="muted">Structured audit decisions</text>
+<rect x="950" y="635" width="350" height="150" rx="18" class="panel"/>
+<text x="1125" y="675" text-anchor="middle" class="s">FRONTEND &amp; EXPORT</text>
+<text x="1125" y="710" text-anchor="middle" class="t">React · TypeScript · ECG views</text><text x="1125" y="740" text-anchor="middle" class="muted">Event evidence · JSON / CSV</text>
+<path d="M700 570V600H275V635" class="arrow"/><path d="M700 600V635" class="arrow"/><path d="M700 600H1125V635" class="arrow"/>
+<text x="70" y="850" class="muted">Research prototype · no live wearable acquisition · no clinical validation</text>
+</svg>
